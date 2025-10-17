@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tafo Municipal Assembly - IT Helpdesk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gray: #95a5a6;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a2530);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        nav {
+            background: var(--primary);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: white;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            flex: 1;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.total { border-top: 4px solid var(--secondary); }
+        .stat-card.open { border-top: 4px solid var(--warning); }
+        .stat-card.progress { border-top: 4px solid #9b59b6; }
+        .stat-card.resolved { border-top: 4px solid var(--success); }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .ticket {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .ticket:hover {
+            transform: translateY(-3px);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ticket-id {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .priority {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .priority-high { background: #ffebee; color: var(--danger); }
+        .priority-medium { background: #fff3e0; color: var(--warning); }
+        .priority-low { background: #e8f5e9; color: var(--success); }
+
+        .status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-new { background: #e3f2fd; color: var(--secondary); }
+        .status-progress { background: #f3e5f5; color: #9b59b6; }
+        .status-resolved { background: #e8f5e9; color: var(--success); }
+
+        .ticket-details {
+            margin: 1rem 0;
+        }
+
+        .ticket-detail {
+            margin-bottom: 0.5rem;
+            display: flex;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            min-width: 120px;
+            color: var(--dark);
+        }
+
+        .ticket-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #95a5a6;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+        }
+
+        .no-tickets {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+
+        .no-tickets i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+
+        .confirmation {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .confirmation-id {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 1rem 0;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-tab {
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .ticket-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ticket-actions {
+                flex-direction: column;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">💼</div>
+                    <div class="logo-text">
+                        <h1>Tafo Municipal Assembly</h1>
+                        <p>IT Helpdesk System</p>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <p>Report, Track & Resolve IT Issues</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-tabs">
+                    <li class="nav-tab active" data-tab="dashboard">Dashboard</li>
+                    <li class="nav-tab" data-tab="report">Report Issue</li>
+                    <li class="nav-tab" data-tab="track">Track Issues</li>
+                    <li class="nav-tab" data-tab="manage">Manage Tickets</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="card">
+                <h2>IT Helpdesk Dashboard</h2>
+                <p>Welcome to the Tafo Municipal Assembly IT Helpdesk System. This platform allows you to report IT issues and track their resolution status.</p>
+                <div class="action-buttons">
+                    <button class="btn" onclick="showSection('report')">
+                        📝 Report New Issue
+                    </button>
+                    <button class="btn btn-success" onclick="showSection('track')">
+                        🔍 Track Existing Issue
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card total" onclick="filterTickets('all')">
+                    <span class="stat-number" id="total-tickets">0</span>
+                    <span class="stat-label">Total Tickets</span>
+                </div>
+                <div class="stat-card open" onclick="filterTickets('new')">
+                    <span class="stat-number" id="open-tickets">0</span>
+                    <span class="stat-label">Open Tickets</span>
+                </div>
+                <div class="stat-card progress" onclick="filterTickets('in-progress')">
+                    <span class="stat-number" id="progress-tickets">0</span>
+                    <span class="stat-label">In Progress</span>
+                </div>
+                <div class="stat-card resolved" onclick="filterTickets('resolved')">
+                    <span class="stat-number" id="resolved-tickets">0</span>
+                    <span class="stat-label">Resolved</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="ticket-header">
+                    <h2>Recent Issues</h2>
+                    <button class="btn" onclick="showSection('track')">View All Issues</button>
+                </div>
+                <div id="recent-tickets">
+                    <!-- Recent tickets will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Issue Section -->
+        <section id="report" class="section">
+            <div class="card">
+                <h2>Report IT Issue</h2>
+                <p>Fill out the form below to report an IT issue. You will receive a Problem ID to track the status of your request.</p>
+                
+                <form id="issueForm">
+                    <div class="form-group">
+                        <label for="requesterName">Your Name</label>
+                        <input type="text" id="requesterName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Administration">Administration</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Works">Works Department</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Information</label>
+                        <input type="text" id="contact" required placeholder="Email or phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueType">Issue Type</label>
+                        <select id="issueType" required>
+                            <option value="">Select Issue Type</option>
+                            <option value="Hardware">Hardware Problem</option>
+                            <option value="Software">Software Problem</option>
+                            <option value="Network">Network/Internet</option>
+                            <option value="Email">Email Issue</option>
+                            <option value="Printer">Printer Issue</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority Level</label>
+                        <select id="priority" required>
+                            <option value="low">Low - Minor inconvenience</option>
+                            <option value="medium" selected>Medium - Affects work but not critical</option>
+                            <option value="high">High - Significant impact on work</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Issue Description</label>
+                        <textarea id="description" required placeholder="Please describe the issue in detail..."></textarea>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-block">Submit Issue</button>
+                        <button type="button" class="btn btn-warning" onclick="showSection('dashboard')">Back to Dashboard</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Track Issues Section -->
+        <section id="track" class="section">
+            <div class="card">
+                <h2>Track Your Issues</h2>
+                <p>Enter your Problem ID to check the status of your reported issue.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Enter your Problem ID (e.g., TAFO-001)">
+                    <button class="btn" id="searchBtn">Search</button>
+                    <button class="btn btn-warning" onclick="clearSearch()">Clear</button>
+                </div>
+
+                <div id="track-results">
+                    <div class="no-tickets">
+                        <div>🔍</div>
+                        <h3>No Problem ID Entered</h3>
+                        <p>Enter your Problem ID above to track your issue</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="ticket-header">
+                    <h2>All Reported Issues</h2>
+                    <div class="action-buttons">
+                        <button class="btn" onclick="showSection('report')">Report New Issue</button>
+                        <button class="btn btn-warning" onclick="showSection('dashboard')">Back to Dashboard</button>
+                    </div>
+                </div>
+                
+                <div class="filter-options">
+                    <button class="filter-btn active" onclick="filterTickets('all')">All Tickets</button>
+                    <button class="filter-btn" onclick="filterTickets('new')">New</button>
+                    <button class="filter-btn" onclick="filterTickets('in-progress')">In Progress</button>
+                    <button class="filter-btn" onclick="filterTickets('resolved')">Resolved</button>
+                    <button class="filter-btn" onclick="filterTickets('high')">High Priority</button>
+                </div>
+
+                <div id="all-tickets">
+                    <!-- All tickets will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Tickets Section -->
+        <section id="manage" class="section">
+            <div class="card">
+                <h2>Manage Tickets (IT Staff)</h2>
+                <p>This section is for IT staff to update ticket status and manage issues.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="manageSearch" placeholder="Search by Problem ID or requester name">
+                    <button class="btn" onclick="searchManageTickets()">Search</button>
+                    <button class="btn btn-warning" onclick="clearManageSearch()">Clear</button>
+                </div>
+
+                <div id="manage-results">
+                    <!-- Management results will be displayed here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Tafo Municipal Assembly - IT Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data - in a real application, this would come from a database
+        let tickets = JSON.parse(localStorage.getItem('itTickets')) || [];
+        let nextId = 1;
+        let currentFilter = 'all';
+
+        // Initialize with some sample data if empty
+        if (tickets.length === 0) {
+            tickets = [
+                {
+                    id: 'TAFO-001',
+                    requesterName: 'John Smith',
+                    department: 'Finance',
+                    contact: 'john.smith@tafo.gov.gh',
+                    issueType: 'Software',
+                    priority: 'high',
+                    description: 'Microsoft Excel not opening, showing error message when trying to access financial reports.',
+                    status: 'in-progress',
+                    createdAt: '2024-01-15 09:30:00'
+                },
+                {
+                    id: 'TAFO-002',
+                    requesterName: 'Mary Johnson',
+                    department: 'Administration',
+                    contact: 'maryj@tafo.gov.gh',
+                    issueType: 'Hardware',
+                    priority: 'medium',
+                    description: 'Computer monitor flickering intermittently, making it difficult to read documents.',
+                    status: 'new',
+                    createdAt: '2024-01-15 10:15:00'
+                },
+                {
+                    id: 'TAFO-003',
+                    requesterName: 'Kwame Osei',
+                    department: 'Health',
+                    contact: 'k.osei@tafo.gov.gh',
+                    issueType: 'Network',
+                    priority: 'high',
+                    description: 'No internet connection in entire health department, affecting access to patient records.',
+                    status: 'in-progress',
+                    createdAt: '2024-01-15 08:45:00'
+                },
+                {
+                    id: 'TAFO-004',
+                    requesterName: 'Abena Mensah',
+                    department: 'Education',
+                    contact: 'a.mensah@tafo.gov.gh',
+                    issueType: 'Printer',
+                    priority: 'low',
+                    description: 'Printer in room 204 is jamming frequently when printing multiple pages.',
+                    status: 'resolved',
+                    createdAt: '2024-01-14 14:20:00'
+                }
+            ];
+            localStorage.setItem('itTickets', JSON.stringify(tickets));
+            nextId = 5;
+        } else {
+            // Find the highest existing ID
+            tickets.forEach(ticket => {
+                const idNum = parseInt(ticket.id.split('-')[1]);
+                if (idNum >= nextId) nextId = idNum + 1;
+            });
+        }
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab
+            document.querySelector(`[data-tab="${sectionId}"]`).classList.add('active');
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update content based on active tab
+            if (sectionId === 'dashboard') {
+                updateDashboard();
+            } else if (sectionId === 'track') {
+                displayAllTickets();
+            } else if (sectionId === 'manage') {
+                displayAllTicketsForManagement();
+            }
+        }
+
+        // Add event listeners to nav tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                showSection(tabId);
+            });
+        });
+
+        // Generate a new Problem ID
+        function generateProblemId() {
+            const id = `TAFO-${nextId.toString().padStart(3, '0')}`;
+            nextId++;
+            return id;
+        }
+
+        // Handle form submission
+        document.getElementById('issueForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const problemId = generateProblemId();
+            const ticket = {
+                id: problemId,
+                requesterName: document.getElementById('requesterName').value,
+                department: document.getElementById('department').value,
+                contact: document.getElementById('contact').value,
+                issueType: document.getElementById('issueType').value,
+                priority: document.getElementById('priority').value,
+                description: document.getElementById('description').value,
+                status: 'new',
+                createdAt: new Date().toLocaleString()
+            };
+            
+            tickets.push(ticket);
+            localStorage.setItem('itTickets', JSON.stringify(tickets));
+            
+            // Show confirmation
+            const confirmationHTML = `
+                <div class="confirmation">
+                    <h3>Issue Reported Successfully!</h3>
+                    <p>Your issue has been logged with the following Problem ID:</p>
+                    <div class="confirmation-id">${problemId}</div>
+                    <p>Please save this Problem ID to track the status of your request.</p>
+                    <div class="action-buttons">
+                        <button class="btn" onclick="switchToTrack()">Track Your Issue</button>
+                        <button class="btn btn-warning" onclick="showSection('report')">Report Another Issue</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('report').innerHTML = `
+                <div class="card">
+                    <h2>Report IT Issue</h2>
+                    ${confirmationHTML}
+                </div>
+            `;
+        });
+
+        // Switch to track tab
+        function switchToTrack() {
+            showSection('track');
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const totalTickets = tickets.length;
+            const openTickets = tickets.filter(ticket => ticket.status === 'new').length;
+            const progressTickets = tickets.filter(ticket => ticket.status === 'in-progress').length;
+            const resolvedTickets = tickets.filter(ticket => ticket.status === 'resolved').length;
+
+            document.getElementById('total-tickets').textContent = totalTickets;
+            document.getElementById('open-tickets').textContent = openTickets;
+            document.getElementById('progress-tickets').textContent = progressTickets;
+            document.getElementById('resolved-tickets').textContent = resolvedTickets;
+
+            // Display recent tickets (last 3)
+            const recentTickets = tickets.slice(-3).reverse();
+            const recentTicketsContainer = document.getElementById('recent-tickets');
+            
+            if (recentTickets.length === 0) {
+                recentTicketsContainer.innerHTML = '<div class="no-tickets"><div>📝</div><h3>No Tickets Yet</h3><p>No IT issues have been reported yet.</p></div>';
+            } else {
+                recentTicketsContainer.innerHTML = recentTickets.map(ticket => `
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">${ticket.id}</span>
+                            <span class="priority priority-${ticket.priority}">${ticket.priority} Priority</span>
+                            <span class="status status-${ticket.status}">${ticket.status.replace('-', ' ')}</span>
+                        </div>
+                        <div class="ticket-details">
+                            <div class="ticket-detail">
+                                <span class="detail-label">Requester:</span>
+                                <span>${ticket.requesterName} (${ticket.department})</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Issue:</span>
+                                <span>${ticket.issueType}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Description:</span>
+                                <span>${ticket.description.substring(0, 100)}${ticket.description.length > 100 ? '...' : ''}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Submitted:</span>
+                                <span>${ticket.createdAt}</span>
+                            </div>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="searchTicket('${ticket.id}')">View Details</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Display all tickets
+        function displayAllTickets() {
+            displayFilteredTickets(tickets, 'all-tickets');
+        }
+
+        // Display filtered tickets
+        function displayFilteredTickets(ticketList, containerId) {
+            const container = document.getElementById(containerId);
+            
+            if (ticketList.length === 0) {
+                container.innerHTML = `
+                    <div class="no-tickets">
+                        <div>📝</div>
+                        <h3>No Issues Found</h3>
+                        <p>No IT issues match your current filter.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = ticketList.map(ticket => `
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">${ticket.id}</span>
+                            <span class="priority priority-${ticket.priority}">${ticket.priority} Priority</span>
+                            <span class="status status-${ticket.status}">${ticket.status.replace('-', ' ')}</span>
+                        </div>
+                        <div class="ticket-details">
+                            <div class="ticket-detail">
+                                <span class="detail-label">Requester:</span>
+                                <span>${ticket.requesterName} (${ticket.department})</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Contact:</span>
+                                <span>${ticket.contact}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Issue:</span>
+                                <span>${ticket.issueType}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Description:</span>
+                                <span>${ticket.description}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Submitted:</span>
+                                <span>${ticket.createdAt}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Filter tickets
+        function filterTickets(filter) {
+            currentFilter = filter;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            let filteredTickets = [];
+            
+            switch(filter) {
+                case 'all':
+                    filteredTickets = tickets;
+                    break;
+                case 'new':
+                    filteredTickets = tickets.filter(t => t.status === 'new');
+                    break;
+                case 'in-progress':
+                    filteredTickets = tickets.filter(t => t.status === 'in-progress');
+                    break;
+                case 'resolved':
+                    filteredTickets = tickets.filter(t => t.status === 'resolved');
+                    break;
+                case 'high':
+                    filteredTickets = tickets.filter(t => t.priority === 'high');
+                    break;
+            }
+            
+            displayFilteredTickets(filteredTickets, 'all-tickets');
+        }
+
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', searchTickets);
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchTickets();
+            }
+        });
+
+        function searchTickets() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toUpperCase();
+            const resultsContainer = document.getElementById('track-results');
+            
+            if (!searchTerm) {
+                resultsContainer.innerHTML = `
+                    <div class="no-tickets">
+                        <div>🔍</div>
+                        <h3>No Problem ID Entered</h3>
+                        <p>Enter your Problem ID above to track your issue</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const foundTicket = tickets.find(ticket => ticket.id === searchTerm);
+            
+            if (foundTicket) {
+                resultsContainer.innerHTML = `
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">${foundTicket.id}</span>
+                            <span class="priority priority-${foundTicket.priority}">${foundTicket.priority} Priority</span>
+                            <span class="status status-${foundTicket.status}">${foundTicket.status.replace('-', ' ')}</span>
+                        </div>
+                        <div class="ticket-details">
+                            <div class="ticket-detail">
+                                <span class="detail-label">Requester:</span>
+                                <span>${foundTicket.requesterName} (${foundTicket.department})</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Contact:</span>
+                                <span>${foundTicket.contact}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Issue:</span>
+                                <span>${foundTicket.issueType}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Description:</span>
+                                <span>${foundTicket.description}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Submitted:</span>
+                                <span>${foundTicket.createdAt}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Status:</span>
+                                <span><strong>${foundTicket.status.replace('-', ' ').toUpperCase()}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultsContainer.innerHTML = `
+                    <div class="no-tickets">
+                        <div>❌</div>
+                        <h3>Problem ID Not Found</h3>
+                        <p>No issue found with Problem ID: <strong>${searchTerm}</strong></p>
+                        <p>Please check the ID and try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Search for a specific ticket
+        function searchTicket(ticketId) {
+            document.getElementById('searchInput').value = ticketId;
+            showSection('track');
+            searchTickets();
+        }
+
+        // Clear search
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('track-results').innerHTML = `
+                <div class="no-tickets">
+                    <div>🔍</div>
+                    <h3>No Problem ID Entered</h3>
+                    <p>Enter your Problem ID above to track your issue</p>
+                </div>
+            `;
+        }
+
+        // Management functions
+        function displayAllTicketsForManagement() {
+            const container = document.getElementById('manage-results');
+            
+            if (tickets.length === 0) {
+                container.innerHTML = `
+                    <div class="no-tickets">
+                        <div>📝</div>
+                        <h3>No Tickets to Manage</h3>
+                        <p>No IT issues have been reported yet.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = tickets.map(ticket => `
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-id">${ticket.id}</span>
+                            <span class="priority priority-${ticket.priority}">${ticket.priority} Priority</span>
+                            <span class="status status-${ticket.status}">${ticket.status.replace('-', ' ')}</span>
+                        </div>
+                        <div class="ticket-details">
+                            <div class="ticket-detail">
+                                <span class="detail-label">Requester:</span>
+                                <span>${ticket.requesterName} (${ticket.department})</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Contact:</span>
+                                <span>${ticket.contact}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Issue:</span>
+                                <span>${ticket.issueType}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Description:</span>
+                                <span>${ticket.description}</span>
+                            </div>
+                            <div class="ticket-detail">
+                                <span class="detail-label">Submitted:</span>
+                                <span>${ticket.createdAt}</span>
+                            </div>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="updateStatus('${ticket.id}', 'new')" ${ticket.status === 'new' ? 'disabled' : ''}>Mark as New</button>
+                            <button class="btn btn-warning" onclick="updateStatus('${ticket.id}', 'in-progress')" ${ticket.status === 'in-progress' ? 'disabled' : ''}>In Progress</button>
+                            <button class="btn btn-success" onclick="updateStatus('${ticket.id}', 'resolved')" ${ticket.status === 'resolved' ? 'disabled' : ''}>Resolve</button>
+                            <button class="btn btn-danger" onclick="deleteTicket('${ticket.id}')">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update ticket status
+        function updateStatus(ticketId, newStatus) {
+            const ticketIndex = tickets.findIndex(ticket => ticket.id === ticketId);
+            if (ticketIndex !== -1) {
+                tickets[ticketIndex].status = newStatus;
+                localStorage.setItem('itTickets', JSON.stringify(tickets));
+                displayAllTicketsForManagement();
+                updateDashboard();
+                
+                // Show confirmation
+                alert(`Ticket ${ticketId} status updated to ${newStatus.replace('-', ' ')}`);
+            }
+        }
+
+        // Delete ticket
+        function deleteTicket(ticketId) {
+            if (confirm(`Are you sure you want to delete ticket ${ticketId}? This action cannot be undone.`)) {
+                tickets = tickets.filter(ticket => ticket.id !== ticketId);
+                localStorage.setItem('itTickets', JSON.stringify(tickets));
+                displayAllTicketsForManagement();
+                updateDashboard();
+                
+                // Show confirmation
+                alert(`Ticket ${ticketId} has been deleted`);
+            }
+        }
+
+        // Search in management section
+        function searchManageTickets() {
+            const searchTerm = document.getElementById('manageSearch').value.trim().toLowerCase();
+            const container = document.getElementById('manage-results');
+            
+            if (!searchTerm) {
+                displayAllTicketsForManagement();
+                return;
+            }
+
+            const filteredTickets = tickets.filter(ticket => 
+                ticket.id.toLowerCase().includes(searchTerm) ||
+                ticket.requesterName.toLowerCase().includes(searchTerm) ||
+                ticket.department.toLowerCase().includes(searchTerm)
+            );
+
+            if (filteredTickets.length === 0) {
+                container.innerHTML = `
+                    <div class="no-tickets">
+                        <div>🔍</div>
+                        <h3>No Tickets Found</h3>
+                        <p>No tickets match your search criteria.</p>
+                    </div>
+                `;
+            } else {
+                displayFilteredTickets(filteredTickets, 'manage-results');
+            }
+        }
+
+        // Clear management search
+        function clearManageSearch() {
+            document.getElementById('manageSearch').value = '';
+            displayAllTicketsForManagement();
+        }
+
+        // Initialize dashboard on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
